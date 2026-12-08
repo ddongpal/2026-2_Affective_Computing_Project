@@ -4,7 +4,7 @@ This repository contains the code and results of our ECE6081 Affective Computing
 
 ## Update!
 
-- **26.12.08**: Code refactored into the `wesad_advanced` package (`core` / `analysis` / `supplementary` / `utils`). All results are identical to the previous version.
+- **26.12.08**: Our repository was created!
 
 ## Overview
 
@@ -30,8 +30,8 @@ We compare two models under four input conditions: **EDA only**, **BVP only**, *
 1. **Clone repository**
 
    ```bash
-   git clone <repository-url>
-   cd ECE6081-CourseProject_vllab
+   git clone "https://github.com/ddongpal/2026-2_Affective_Computing_Project.git"
+   cd 2026-2_Affective_Computing_Project
    ```
 
 2. **Create a virtual environment**
@@ -136,17 +136,15 @@ Each analysis reads the training results and saves CSV files to its own folder. 
 
 ```
 wesad_starter/          Course starter code (used as is, not modified)
-wesad_advanced/
+wesad_advanced/         Our code directory
 ├── run_all.sh          Full pipeline
-├── core/               Advanced features, models and training (preregistered)
+├── core/               Advanced features, models and training
 ├── analysis/           Main comparison and RQ1–RQ4
 ├── supplementary/      Exploratory analyses X1–X5
 └── utils/              Statistics, report values, plotting style
-tests/                  57 tests (44 starter + 13 ours)
-results/                All results (CSV / JSON)
+tests/                  Unit tests (starter tests, add our test_advanced.py)
+results/                results directory (baseline/, my_baseline, etc.)
 ```
-
-The three files in `core/` were fixed before the Advanced results were seen; their SHA-256 hashes are recorded in `results/preregistration.json`. `tests/test_advanced.py` checks that only the import lines changed during the refactoring.
 
 ## Evaluation
 
@@ -182,8 +180,8 @@ In this setting, the performance gain came from better single-signal features ra
 
 ## License
 
-This repository is released under the MIT license as found in the LICENSE file.
+This repository is released under the MIT license as found in the [LICENSE](https://github.com/ddongpal/2026-2_Affective_Computing_Project/blob/main/LICENSE) file.
 
 ## Acknowledgement
 
-I would like to express my deepest gratitude to Professor Byung Hyung Kim, who guided this project.
+I would like to express my deepest gratitude to Professor [Byung Hyung Kim](https://github.com/bhyungk), who guided this project and provided the [baseline code](https://github.com/bhyungk/ECE6081-CourseProject) on which our work is built.
