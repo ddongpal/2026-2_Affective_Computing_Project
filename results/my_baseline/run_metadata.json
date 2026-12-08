@@ -1,0 +1,91 @@
+{
+  "starter_version": "0.1.0",
+  "created_at_utc": "2026-12-07T11:38:03.606812+00:00",
+  "scope": "full",
+  "command": [
+    "python",
+    "-m",
+    "wesad_starter",
+    "run",
+    "--data-root",
+    "$WESAD_ROOT",
+    "--output-dir",
+    "$OUTPUT_DIR"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0"
+    }
+  },
+  "baseline": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "random_state": 42,
+    "regularization": "L2",
+    "threshold": 0.5
+  },
+  "preprocessing": {
+    "imputation": "training median",
+    "all_missing_fill": 0,
+    "keep_empty_features": true,
+    "scaling": "training StandardScaler"
+  },
+  "features": {
+    "eda": [
+      "eda_mean",
+      "eda_std",
+      "eda_min",
+      "eda_max",
+      "eda_median",
+      "eda_iqr",
+      "eda_slope"
+    ],
+    "bvp": [
+      "bvp_mean",
+      "bvp_std",
+      "bvp_min",
+      "bvp_max",
+      "bvp_median",
+      "bvp_iqr",
+      "bvp_slope"
+    ]
+  },
+  "evaluation": {
+    "outer": "participant LOSO",
+    "macro_f1_labels": [
+      0,
+      1
+    ],
+    "zero_division": 0,
+    "summary_unit": "participant",
+    "std_ddof": 1,
+    "prediction_fusion_weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "files_sha256": {
+    "predictions.csv": "2073b7c3f33c4b7ee16e9af9cc35b82c1b86c96751d61d19a25f1cc4998f7868",
+    "participant_metrics.csv": "af388cf279e484be5c57ec30c12765039051718cf1a51e3e5b29cf5c3c8d44b5",
+    "summary.csv": "584c0bbb407ae0e1dabdd2643fe23f8b3a3f4e9e85c721eaa771d7927678394c",
+    "fusion_deltas.csv": "fec219f03fd7a2a3de1ba4bde8d09705bb25647e42ba45b217355a11d5c1ad11",
+    "condition_errors.csv": "8709bdba120a1f64316d7741bf25b7c712d82209b9c664e0cf7d1b665829fed9",
+    "error_overlap.csv": "f0f497028e5f379a99a1144de1c6de78f3005d74182cb16a2b0f530fcf015856",
+    "preprocessing.csv": "af280a71df1a7f3b404cda7a0e3c9272d160642f490df66978456b09dee139e9",
+    "features.csv": "33a0d7c1a202752876b234bf6d33d3954086fdb8d0379e867a43e53501f508b1",
+    "window_manifest.csv": "e2be9106ed1293a930bf73391fa182d81595c749fefa37b2349c8ad3705ef3bc",
+    "extraction_metadata.json": "9b7c3d7cb430b27b807aac48a136903d5636239469caf784807e0c2746bcc471",
+    "splits.json": "67b3b5d1965b08c1e4c07eaa30c51c7eb06806cf0a824c85f66d86292593e0f4"
+  }
+}
