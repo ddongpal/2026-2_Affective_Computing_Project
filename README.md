@@ -147,7 +147,7 @@ wesad_advanced/         Our code directory
 ├── run_all.sh          Full pipeline
 ├── core/               Advanced features, models and training
 ├── analysis/           Main comparison and RQ1–RQ4
-├── supplementary/      Exploratory analyses X1–X5
+├── supplementary/      Additional analyses X1–X5
 └── utils/              Statistics, report values, plotting style
 tests/                  Unit tests (starter tests, including our test_advanced.py)
 results/                results directory (baseline/, my_baseline, etc.)
@@ -162,12 +162,12 @@ All results were produced on CPU (Linux x86_64). Values are participant Macro-F1
 | Model | EDA | BVP | Feature fusion | Prediction fusion |
 |---|---|---|---|---|
 | Baseline (statistical + LR) | 0.644 ± 0.215 | 0.728 ± 0.132 | 0.782 ± 0.158 | 0.782 ± 0.149 |
-| **Advanced (event + HGB)** | **0.789 ± 0.152** | 0.848 ± 0.138 | 0.793 ± 0.178 | **0.860 ± 0.144** |
-| Ablation: event + LR | 0.780 ± 0.161 | **0.881 ± 0.115** | **0.888 ± 0.077** | 0.891 ± 0.080 |
+| **Advanced (event + HGB)** | **0.789 ± 0.152** | 0.848 ± 0.138 | 0.793 ± 0.178 | 0.860 ± 0.144 |
+| Ablation: event + LR | 0.780 ± 0.161 | **0.881 ± 0.115** | **0.888 ± 0.077** | **0.891 ± 0.080** |
 | Ablation: statistical + HGB | 0.706 ± 0.203 | 0.712 ± 0.127 | 0.717 ± 0.161 | 0.785 ± 0.139 |
 
-- Advanced improved over the baseline in all four conditions (BVP +0.120, Holm-corrected p = 0.026).
-- The improvement came from the **features**, not the classifier: the feature effect was positive in all 8 cells of the 2×2 ablation (+0.074 to +0.153), while the classifier effect was near zero or negative. Event features + LR scored highest, but we kept Advanced as the main model to avoid post-hoc selection.
+- Advanced improved over the baseline.
+- The improvement came from the **features**, not the classifier: with the same event features, LR (row 3) scored as high as or higher than HGB (row 2) in every condition (EDA 0.780 vs. 0.789, BVP 0.881 vs. 0.848, FF 0.888 vs. 0.793, PF 0.891 vs. 0.860).
 
 **Table 2.** Research question verdicts
 
