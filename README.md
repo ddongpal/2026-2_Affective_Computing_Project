@@ -2,7 +2,7 @@
 
 This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project report. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. Table and section numbers below refer to the submitted report.
 
-**Team**: Du-Hwan Hur, DongHyun Kim, Chansub Park
+**Team**: Du-Hwan Hur, DongHyun Kim, Chanseop Park
 
 ## Update!
 
@@ -50,12 +50,6 @@ We compare two main models (plus two ablation models) under four input condition
    pip install -e . --no-deps
    ```
 
-4. **Check the installation** (about 10 s; no raw data needed)
-
-   ```bash
-   python -m pytest -q    # 57 tests
-   ```
-
 ## Data Preparation
 
 Download **WESAD** (Schmidt et al., ICMI 2018) from the [course link (WESAD.zip, about 2.25 GB)](https://drive.google.com/file/d/14oqZSredIiGFY_tcMJ4C_TXWln7qguzl/view?usp=sharing) or the [official page](https://kristofvl.github.io/usi/data_wesad.html). The raw data is not included in this repository because of its license.
@@ -90,7 +84,7 @@ bash wesad_advanced/run_all.sh                       # without raw data (about 1
 WESAD_ROOT=WESAD bash wesad_advanced/run_all.sh      # with raw data (about 12 min)
 ```
 
-This runs: tests → baseline reproduction → feature extraction and training → main comparison → RQ1–RQ4 → X1–X5.
+This runs: baseline reproduction → feature extraction and training → main comparison → RQ1–RQ4 → X1–X5.
 
 | Option | Effect |
 |---|---|
@@ -104,10 +98,16 @@ Example: `PLOT=1 WESAD_ROOT=WESAD bash wesad_advanced/run_all.sh`
 ### Train
 
 ```bash
-python -m wesad_advanced.core.train [--data-root "$WESAD_ROOT"]
+python -m wesad_advanced.core.train
 ```
 
-This trains the four models (baseline, Advanced, and the two ablations) under the four conditions with 15-fold LOSO, and saves the predictions to `results/<model>/` and `results/compare/`. It uses the feature cache when it exists. To reproduce the provided baseline separately:
+This trains the four models (baseline, Advanced, and the two ablations) under the four conditions with 15-fold LOSO, and saves the predictions to `results/<model>/` and `results/compare/`. It uses the feature cache when it exists. If the feature cache is missing, supply the optional `--data-root` argument to extract features from the raw data:
+
+```bash
+python -m wesad_advanced.core.train --data-root "$WESAD_ROOT"
+```
+
+The default full training run compares its baseline predictions with `results/baseline/predictions.csv`. To reproduce the starter baseline separately in `results/my_baseline/`:
 
 ```bash
 python -m wesad_starter run --data-root "$WESAD_ROOT" --output-dir results/my_baseline
@@ -115,7 +115,13 @@ python -m wesad_starter run --data-root "$WESAD_ROOT" --output-dir results/my_ba
 
 ### Analysis
 
-Each analysis reads the training results and saves CSV files to its own folder. Add `--plot` to also save its figure.
+Each analysis reads existing results and saves CSV files to its own folder. Run the commands in the order listed after training: later analyses may depend on earlier outputs. RQ2 needs the trained model files and, if `results/rq2/features_noise.csv` is missing, the raw data:
+
+```bash
+python -m wesad_advanced.analysis.rq2 --data-root "$WESAD_ROOT"
+```
+
+Add `--plot` to save figures for the analyses that support it; X4 and X5 do not accept this option. For X1, `--data-root "$WESAD_ROOT"` is optional and enables the short-interval analysis.
 
 | Module | Analysis | Output |
 |---|---|---|
@@ -144,7 +150,7 @@ wesad_advanced/         Our code directory
 ├── analysis/           Main comparison and RQ1–RQ4
 ├── supplementary/      Exploratory analyses X1–X5
 └── utils/              Statistics, report values, plotting style
-tests/                  Unit tests (starter tests, add our test_advanced.py)
+tests/                  Unit tests (starter tests, including our test_advanced.py)
 results/                results directory (baseline/, my_baseline, etc.)
 ```
 
