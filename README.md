@@ -122,18 +122,18 @@ python -m wesad_advanced.analysis.rq2 --data-root "$WESAD_ROOT"
 
 Add `--plot` to save figures for the analyses that support it; X4 and X5 do not accept this option. For X1, `--data-root "$WESAD_ROOT"` is optional and enables the short-interval analysis.
 
-| Module | Analysis | Output |
-|---|---|---|
-| `python -m wesad_advanced.analysis.main_comparison` | Model effect, 2×2 ablation, fusion effect, errors per condition | `results/stats/` |
-| `python -m wesad_advanced.analysis.rq1` | RQ1: fusion gain vs. complementary errors, participants who got worse | `results/rq1/` |
-| `python -m wesad_advanced.analysis.rq2` | RQ2: BVP noise (needs the model files saved by `core.train`) | `results/rq2/` |
-| `python -m wesad_advanced.analysis.rq3` | RQ3: learned fusion weight vs. 0.5 | `results/rq3/` |
-| `python -m wesad_advanced.analysis.rq4` | RQ4: EDA×2, BVP×2 and EDA+BVP ensembles | `results/rq4/` |
-| `python -m wesad_advanced.supplementary.x1_rq2_mechanism [--data-root "$WESAD_ROOT"]` | X1: why noise raised the detected HR | `results/x1_rq2_mechanism/` |
-| `python -m wesad_advanced.supplementary.x2_calibration` | X2: prediction fusion after Platt calibration | `results/x2_calibration/` |
-| `python -m wesad_advanced.supplementary.x3_dominance` | X3: how much feature fusion follows one signal | `results/x3_dominance/` |
-| `python -m wesad_advanced.supplementary.x4_robustness` | X4: leave-one-participant-out robustness of the conclusions | `results/x4_jackknife/` |
-| `python -m wesad_advanced.supplementary.x5_rq4_budget` | X5: training budget of the RQ4 ensemble members | `results/x5_rq4_budget/` |
+| Module | Analysis | Output | Report |
+|---|---|---|---|
+| `python -m wesad_advanced.analysis.main_comparison` | Model effect, 2×2 ablation, fusion effect, errors per condition | `results/stats/` | Tables 4–7, Fig. 2 |
+| `python -m wesad_advanced.analysis.rq1` | RQ1: fusion gain vs. complementary errors, participants who got worse | `results/rq1/` | Fig. 3 |
+| `python -m wesad_advanced.analysis.rq2` | RQ2: BVP noise (needs the model files saved by `core.train`) | `results/rq2/` | Table 8, Fig. 4 |
+| `python -m wesad_advanced.analysis.rq3` | RQ3: learned fusion weight vs. 0.5 | `results/rq3/` | Table 9, Fig. 5 |
+| `python -m wesad_advanced.analysis.rq4` | RQ4: EDA×2, BVP×2 and EDA+BVP ensembles | `results/rq4/` | Table 10, Fig. 6 |
+| `python -m wesad_advanced.supplementary.x1_rq2_mechanism [--data-root "$WESAD_ROOT"]` | X1: why noise raised the detected HR | `results/x1_rq2_mechanism/` | – |
+| `python -m wesad_advanced.supplementary.x2_calibration` | X2: prediction fusion after Platt calibration | `results/x2_calibration/` | – |
+| `python -m wesad_advanced.supplementary.x3_dominance` | X3: how much feature fusion follows one signal | `results/x3_dominance/` | – |
+| `python -m wesad_advanced.supplementary.x4_robustness` | X4: leave-one-participant-out robustness of the conclusions | `results/x4_jackknife/` | – |
+| `python -m wesad_advanced.supplementary.x5_rq4_budget` | X5: training budget of the RQ4 ensemble members | `results/x5_rq4_budget/` | – |
 
 - Every analysis also writes **`report_values.csv`** (`ref`, `item`, `value`): each number quoted in the report, before rounding, tagged with its table or section number in the report.
 - Figures are regenerable and not committed.
