@@ -43,7 +43,7 @@ We compare two main models (plus two ablation models) under four input condition
    source .venv/bin/activate
    ```
 
-3. **Install requirements.** `requirements.txt` pins the exact versions that produced the reported results (numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1, matplotlib 3.11.2, pytest 9.2.0). The second line registers the starter code as a package.
+3. **Install requirements.** `requirements.txt` pins the exact versions that produced the reported results. The second line registers the starter code as a package.
 
    ```bash
    pip install -r requirements.txt
