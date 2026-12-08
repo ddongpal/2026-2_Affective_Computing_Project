@@ -110,6 +110,12 @@ The default full training run compares its baseline predictions with `results/ba
 python -m wesad_starter run --data-root "$WESAD_ROOT" --output-dir results/my_baseline
 ```
 
+`results/my_baseline/` contains the results of rerunning the starter code
+from the raw WESAD data. `results/baseline_lr/` contains the same baseline
+run through the team’s experiment pipeline, including the files needed for
+comparison with the other models and for subsequent analyses. The two sets
+of results can also be compared to check reproducibility.
+
 ### Analysis
 
 Each analysis reads existing results and saves CSV files to its own folder. Run the commands in the order listed after training: later analyses may depend on earlier outputs. RQ2 needs the trained model files and, if `results/rq2/features_noise.csv` is missing, the raw data:
