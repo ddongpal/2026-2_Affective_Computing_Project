@@ -136,7 +136,7 @@ Add `--plot` to save figures for the analyses that support it; X4 and X5 do not 
 | `python -m wesad_advanced.supplementary.x5_rq4_budget` | X5: training budget of the RQ4 ensemble members | `results/x5_rq4_budget/` |
 
 - Every analysis also writes **`report_values.csv`** (`ref`, `item`, `value`): each number quoted in the report, before rounding, tagged with its table or section number in the report.
-- Figures (`fig_*.pdf` / `fig_*.png`) are regenerable and not committed.
+- Figures are regenerable and not committed.
 - The X1–X5 analyses were added after seeing the results and are not used for the RQ verdicts.
 
 ## Project Structure
