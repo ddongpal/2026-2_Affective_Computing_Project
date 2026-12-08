@@ -47,7 +47,7 @@ We compare two main models (plus two ablation models) under four input condition
 
    ```bash
    pip install -r requirements.txt
-   pip install -e . --no-deps
+   # pip install -e . --no-deps  #  for using wesad-starter
    ```
 
 ## Data Preparation
@@ -71,8 +71,6 @@ WESAD/          ← WESAD_ROOT
 
 Only `signal["wrist"]["EDA"]`, `signal["wrist"]["BVP"]` and `label` are used. Labels are mapped as Baseline → 0, Stress → 1, Amusement → 0; windows with other labels are excluded.
 
-→ **You do not need the raw data to reproduce most results.** The extracted feature caches (`results/advanced/features_adv.csv`, `results/rq2/features_noise.csv`) and all predictions are provided, so training and every analysis can run without WESAD. The raw data is needed only to reproduce the baseline run from scratch, to re-extract features (`RECOMPUTE=1`), and for one part of X1.
-
 ## Run
 
 Run every command from the repository root.
@@ -80,7 +78,6 @@ Run every command from the repository root.
 ### Full pipeline
 
 ```bash
-bash wesad_advanced/run_all.sh                       # without raw data (about 10 min)
 WESAD_ROOT=WESAD bash wesad_advanced/run_all.sh      # with raw data (about 12 min)
 ```
 
