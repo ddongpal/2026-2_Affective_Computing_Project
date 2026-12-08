@@ -1,6 +1,6 @@
 # When Does Wrist EDA–BVP Fusion Help Stress-Condition Classification? A WESAD Study
 
-This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. The report and the CSV file for each experiment result can be found at the links.
+This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. CSV files for each experimental result can be found in the `/results` directory. Also, the final report can be found at the links.
 
 **Team**: [Du-Hwan Hur](https://github.com/HurDuhwan), [DongHyun Kim](https://github.com/ddongpal), [Chanseop Park](https://github.com/sub0614)
 
