@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Local WESAD data (symlink to dataset; never commit raw data)
+WESAD
+WESAD/
+# Saved fitted models (large, regenerable)
+results/**/models/
+# Figures are optional output (--plot / PLOT=1) and can be regenerated
+results/**/fig_*.png
+results/**/fig_*.pdf
