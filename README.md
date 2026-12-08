@@ -1,8 +1,8 @@
 # When Does Wrist EDA–BVP Fusion Help Stress-Condition Classification? A WESAD Study
 
-This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project report. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. Table and section numbers below refer to the submitted report.
+This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. The report and the CSV file for each experiment result can be found at the links.
 
-**Team**: Du-Hwan Hur, DongHyun Kim, Chanseop Park
+**Team**: [Du-Hwan Hur](https://github.com/HurDuhwan), [DongHyun Kim](https://github.com/ddongpal), [Chanseop Park](https://github.com/sub0614)
 
 ## Update!
 
@@ -13,7 +13,7 @@ This repository contains the code and results for our ECE6081 Affective Computin
 We compare two main models (plus two ablation models) under four input conditions: **EDA only**, **BVP only**, **feature fusion (FF)** (concatenated features, one classifier) and **prediction fusion (PF)** (mean of the EDA and BVP stress probabilities).
 
 - **Baseline**: the course starter code (`wesad_starter/`): 7 statistical features per signal (mean, SD, min, max, median, IQR, slope) + Logistic Regression.
-- **Advanced**: the 7 statistical features plus physiological event features (EDA 16 / BVP 15 dimensions) + HistGradientBoosting. EDA: SCL level/slope, SCR count/amplitude/area, first-derivative statistics. BVP: beat detection → HR, SDNN, RMSSD, signal-quality features (valid-beat ratio, cardiac-band power ratio) and spectral features. A 2×2 ablation (features × classifier) separates the effect of the features from that of the classifier.
+- **Advanced**: the 7 statistical features plus physiological event features (EDA 16 / BVP 15 dimensions) + HistGradientBoosting. EDA: SCL level/slope, SCR count/amplitude/area, first-derivative statistics. BVP: beat detection → HR, SDNN, RMSSD, signal-quality features (valid-beat ratio, cardiac-band power ratio) and spectral features. A 2×2 ablation (features × classifier) separates the effect of the features from that of the classifier. (**Improvement of Feature Extraction**)
 - **Research questions**
   - **RQ1**: Does fusion help every participant, and is the gain related to non-overlapping (complementary) errors?
   - **RQ2**: What happens to fusion when Gaussian noise (SNR 10 / 0 dB) is added to the test participant's raw BVP, without retraining?
@@ -78,7 +78,7 @@ Run every command from the repository root.
 ### Full pipeline
 
 ```bash
-WESAD_ROOT=WESAD bash wesad_advanced/run_all.sh      # with raw data (about 12 min)
+WESAD_ROOT=WESAD bash wesad_advanced/run_all.sh
 ```
 
 This runs: baseline reproduction → feature extraction and training → main comparison → RQ1–RQ4 → X1–X5.
@@ -110,11 +110,7 @@ The default full training run compares its baseline predictions with `results/ba
 python -m wesad_starter run --data-root "$WESAD_ROOT" --output-dir results/my_baseline
 ```
 
-`results/my_baseline/` contains the results of rerunning the starter code
-from the raw WESAD data. `results/baseline_lr/` contains the same baseline
-run through the team’s experiment pipeline, including the files needed for
-comparison with the other models and for subsequent analyses. The two sets
-of results can also be compared to check reproducibility.
+`results/my_baseline/` contains the results of rerunning the starter code from the raw WESAD data. Among the training outputs, `results/baseline_lr/` contains the same baseline run through the team’s experiment pipeline, including the files needed for comparison with the other models and for subsequent analyses. The two sets of results can also be compared to check reproducibility.
 
 ### Analysis
 
