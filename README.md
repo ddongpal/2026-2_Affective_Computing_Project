@@ -1,6 +1,8 @@
-# When Does Wrist EDA–BVP Fusion Help Stress Classification? (WESAD)
+# When Does Wrist EDA–BVP Fusion Help Stress-Condition Classification? A WESAD Study
 
-This repository contains the code and results of our ECE6081 Affective Computing course project. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. For details, please refer to the project report.
+This repository contains the code and results for our ECE6081 Affective Computing (Inha University, Fall 2026) course project report. We classify the experimental protocol condition (Stress vs. Baseline/Amusement) from wrist EDA (4 Hz) and BVP (64 Hz) of the 15 WESAD participants, and study when combining the two signals helps. Table and section numbers below refer to the submitted report.
+
+**Team**: Du-Hwan Hur, DongHyun Kim, Chansub Park
 
 ## Update!
 
@@ -8,16 +10,16 @@ This repository contains the code and results of our ECE6081 Affective Computing
 
 ## Overview
 
-We compare two models under four input conditions: **EDA only**, **BVP only**, **feature fusion (FF)** (concatenated features, one classifier) and **prediction fusion (PF)** (mean of the EDA and BVP stress probabilities).
+We compare two main models (plus two ablation models) under four input conditions: **EDA only**, **BVP only**, **feature fusion (FF)** (concatenated features, one classifier) and **prediction fusion (PF)** (mean of the EDA and BVP stress probabilities).
 
-- **Baseline**: the course starter code (`wesad_starter/`): 7 statistical features per signal + Logistic Regression.
-- **Advanced**: physiological event features + HistGradientBoosting. EDA: SCL level/slope, SCR count/amplitude/area. BVP: beat detection → HR, SDNN, RMSSD, valid-beat ratio, cardiac-band power. A 2×2 ablation (features × classifier) separates the effect of the features from that of the classifier.
+- **Baseline**: the course starter code (`wesad_starter/`): 7 statistical features per signal (mean, SD, min, max, median, IQR, slope) + Logistic Regression.
+- **Advanced**: the 7 statistical features plus physiological event features (EDA 16 / BVP 15 dimensions) + HistGradientBoosting. EDA: SCL level/slope, SCR count/amplitude/area, first-derivative statistics. BVP: beat detection → HR, SDNN, RMSSD, signal-quality features (valid-beat ratio, cardiac-band power ratio) and spectral features. A 2×2 ablation (features × classifier) separates the effect of the features from that of the classifier.
 - **Research questions**
   - **RQ1**: Does fusion help every participant, and is the gain related to non-overlapping (complementary) errors?
-  - **RQ2**: What happens to fusion when BVP is corrupted with Gaussian noise (SNR 10 / 0 dB)?
-  - **RQ3**: Is the fixed 1:1 prediction weight appropriate, or does a learned weight help?
-  - **RQ4**: Is the fusion gain more than a same-signal ensemble effect?
-- **Protocol**: 513 non-overlapping 60-second windows, 15-fold leave-one-subject-out (LOSO), participant-level Macro-F1 as the main metric. Hyperparameters and fusion weights are selected only with inner LOSO inside the 14 training participants. The decision threshold is fixed at 0.5.
+  - **RQ2**: What happens to fusion when Gaussian noise (SNR 10 / 0 dB) is added to the test participant's raw BVP, without retraining?
+  - **RQ3**: Is the fixed 1:1 prediction weight appropriate, or does a weight learned with inner LOSO help?
+  - **RQ4**: Is the fusion gain more than a same-signal two-model ensemble effect?
+- **Protocol**: 513 non-overlapping, single-label 60-second windows, 15-fold leave-one-subject-out (LOSO), participant-level Macro-F1 as the main metric. Hyperparameters and fusion weights are selected only with inner LOSO inside the 14 training participants. The decision threshold is fixed at 0.5. Hypotheses, verdict criteria and the Advanced model were fixed before the results were seen.
 
 ## Prerequisites
 
