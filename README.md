@@ -150,7 +150,7 @@ wesad_advanced/         Our code directory
 ├── supplementary/      Additional analyses X1–X5
 └── utils/              Statistics, report values, plotting style
 tests/                  Unit tests (starter tests, including our test_advanced.py)
-results/                results directory (baseline/, my_baseline, etc.)
+results/                results directory (`baseline/`, `my_baseline/`, etc.)
 ```
 
 ## Evaluation
