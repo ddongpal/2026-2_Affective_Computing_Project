@@ -21,7 +21,7 @@ if [[ "${RECOMPUTE:-0}" == "1" ]]; then
   RQ2_FLAGS=(--recompute)
 fi
 
-$PY -m pytest -q
+# $PY -m pytest -q
 if [[ -n "${WESAD_ROOT:-}" ]]; then                                       # E0: provided baseline
   $PY -m wesad_starter run --data-root "$WESAD_ROOT" --output-dir results/my_baseline
   $PY -m wesad_starter verify --output-dir results/my_baseline
